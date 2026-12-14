@@ -1,0 +1,186 @@
+/* ==========================================================================
+   TaskFlow Design System — Tokens & Theme Variables
+   Supports automatic light/dark mode via .dark class or system preference.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --ds-bg-canvas: #f8fafc;
+  --ds-bg-surface: #ffffff;
+  --ds-bg-subtle: #f1f5f9;
+  --ds-bg-muted: #e2e8f0;
+
+  /* Ink / Typography */
+  --ds-text-primary: #0f172a;
+  --ds-text-secondary: #475569;
+  --ds-text-muted: #64748b;
+  --ds-text-inverse: #ffffff;
+
+  /* Borders */
+  --ds-border-default: #e2e8f0;
+  --ds-border-strong: #cbd5e1;
+
+  /* Brand (Indigo) */
+  --ds-brand: #4f46e5;
+  --ds-brand-hover: #4338ca;
+  --ds-brand-subtle: #eef2ff;
+  --ds-brand-border: #c7d2fe;
+
+  /* Status: Todo */
+  --ds-status-todo-bg: #f1f5f9;
+  --ds-status-todo-text: #334155;
+  --ds-status-todo-dot: #64748b;
+
+  /* Status: In Progress */
+  --ds-status-progress-bg: #eff6ff;
+  --ds-status-progress-text: #1d4ed8;
+  --ds-status-progress-dot: #3b82f6;
+
+  /* Status: Done */
+  --ds-status-done-bg: #ecfdf5;
+  --ds-status-done-text: #047857;
+  --ds-status-done-dot: #10b981;
+
+  /* Semantic Feedback */
+  --ds-danger: #dc2626;
+  --ds-danger-hover: #b91c1c;
+  --ds-danger-subtle: #fef2f2;
+  --ds-danger-border: #fecaca;
+
+  --ds-warning: #d97706;
+  --ds-warning-subtle: #fffbeb;
+  --ds-warning-border: #fde68a;
+
+  --ds-success: #059669;
+  --ds-success-subtle: #ecfdf5;
+  --ds-success-border: #a7f3d0;
+
+  --ds-info: #0284c7;
+  --ds-info-subtle: #f0f9ff;
+  --ds-info-border: #bae6fd;
+
+  /* Shadows */
+  --ds-shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.05);
+  --ds-shadow-card-hover: 0 4px 12px -2px rgb(15 23 42 / 0.08), 0 2px 4px -2px rgb(15 23 42 / 0.04);
+  --ds-shadow-drag: 0 16px 32px -8px rgb(15 23 42 / 0.18), 0 4px 10px -2px rgb(15 23 42 / 0.08);
+  --ds-shadow-modal: 0 20px 40px -12px rgb(15 23 42 / 0.22);
+}
+
+.dark {
+  --ds-bg-canvas: #0b0f19;
+  --ds-bg-surface: #111827;
+  --ds-bg-subtle: #1e293b;
+  --ds-bg-muted: #334155;
+
+  --ds-text-primary: #f8fafc;
+  --ds-text-secondary: #cbd5e1;
+  --ds-text-muted: #94a3b8;
+  --ds-text-inverse: #0f172a;
+
+  --ds-border-default: #1e293b;
+  --ds-border-strong: #334155;
+
+  --ds-brand: #6366f1;
+  --ds-brand-hover: #818cf8;
+  --ds-brand-subtle: rgb(99 102 241 / 0.16);
+  --ds-brand-border: rgb(99 102 241 / 0.35);
+
+  --ds-status-todo-bg: rgb(148 163 184 / 0.14);
+  --ds-status-todo-text: #cbd5e1;
+  --ds-status-todo-dot: #94a3b8;
+
+  --ds-status-progress-bg: rgb(59 130 246 / 0.16);
+  --ds-status-progress-text: #93c5fd;
+  --ds-status-progress-dot: #60a5fa;
+
+  --ds-status-done-bg: rgb(16 185 129 / 0.16);
+  --ds-status-done-text: #6ee7b7;
+  --ds-status-done-dot: #34d399;
+
+  --ds-danger: #ef4444;
+  --ds-danger-hover: #f87171;
+  --ds-danger-subtle: rgb(239 68 68 / 0.15);
+  --ds-danger-border: rgb(239 68 68 / 0.35);
+
+  --ds-warning: #f59e0b;
+  --ds-warning-subtle: rgb(245 158 11 / 0.15);
+  --ds-warning-border: rgb(245 158 11 / 0.35);
+
+  --ds-success: #10b981;
+  --ds-success-subtle: rgb(16 185 129 / 0.15);
+  --ds-success-border: rgb(16 185 129 / 0.35);
+
+  --ds-info: #38bdf8;
+  --ds-info-subtle: rgb(56 189 248 / 0.15);
+  --ds-info-border: rgb(56 189 248 / 0.35);
+
+  --ds-shadow-card: 0 1px 2px 0 rgb(0 0 0 / 0.35);
+  --ds-shadow-card-hover: 0 6px 16px -4px rgb(0 0 0 / 0.45);
+  --ds-shadow-drag: 0 18px 36px -8px rgb(0 0 0 / 0.65);
+  --ds-shadow-modal: 0 24px 48px -12px rgb(0 0 0 / 0.7);
+}
+
+@theme {
+  /* Semantic Color Utilities: bg-canvas, bg-surface, text-primary, border-default, etc. */
+  --color-canvas: var(--ds-bg-canvas);
+  --color-surface: var(--ds-bg-surface);
+  --color-subtle: var(--ds-bg-subtle);
+  --color-muted: var(--ds-bg-muted);
+
+  --color-ink-primary: var(--ds-text-primary);
+  --color-ink-secondary: var(--ds-text-secondary);
+  --color-ink-muted: var(--ds-text-muted);
+  --color-ink-inverse: var(--ds-text-inverse);
+
+  --color-line-default: var(--ds-border-default);
+  --color-line-strong: var(--ds-border-strong);
+
+  --color-brand: var(--ds-brand);
+  --color-brand-hover: var(--ds-brand-hover);
+  --color-brand-subtle: var(--ds-brand-subtle);
+  --color-brand-border: var(--ds-brand-border);
+
+  --color-status-todo-bg: var(--ds-status-todo-bg);
+  --color-status-todo-text: var(--ds-status-todo-text);
+  --color-status-todo-dot: var(--ds-status-todo-dot);
+
+  --color-status-progress-bg: var(--ds-status-progress-bg);
+  --color-status-progress-text: var(--ds-status-progress-text);
+  --color-status-progress-dot: var(--ds-status-progress-dot);
+
+  --color-status-done-bg: var(--ds-status-done-bg);
+  --color-status-done-text: var(--ds-status-done-text);
+  --color-status-done-dot: var(--ds-status-done-dot);
+
+  --color-danger: var(--ds-danger);
+  --color-danger-hover: var(--ds-danger-hover);
+  --color-danger-subtle: var(--ds-danger-subtle);
+  --color-danger-border: var(--ds-danger-border);
+
+  --color-warning: var(--ds-warning);
+  --color-warning-subtle: var(--ds-warning-subtle);
+  --color-warning-border: var(--ds-warning-border);
+
+  --color-success: var(--ds-success);
+  --color-success-subtle: var(--ds-success-subtle);
+  --color-success-border: var(--ds-success-border);
+
+  --color-info: var(--ds-info);
+  --color-info-subtle: var(--ds-info-subtle);
+  --color-info-border: var(--ds-info-border);
+
+  /* Typography */
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Elevation */
+  --shadow-card: var(--ds-shadow-card);
+  --shadow-card-hover: var(--ds-shadow-card-hover);
+  --shadow-drag: var(--ds-shadow-drag);
+  --shadow-modal: var(--ds-shadow-modal);
+
+  /* Radii */
+  --radius-card: 0.75rem;
+  --radius-control: 0.5rem;
+  --radius-badge: 9999px;
+}
