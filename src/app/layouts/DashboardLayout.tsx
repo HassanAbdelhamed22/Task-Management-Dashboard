@@ -28,7 +28,7 @@ export function DashboardLayout({
           <div className="flex items-center gap-3">
             <div
               aria-hidden="true"
-              className="flex h-9 w-9 items-center justify-center rounded-[var(--radius-control)] bg-brand text-white font-bold text-sm shadow-xs"
+              className="flex h-9 w-9 items-center justify-center rounded-(--radius-control) bg-brand text-white font-bold text-sm shadow-xs"
             >
               TF
             </div>

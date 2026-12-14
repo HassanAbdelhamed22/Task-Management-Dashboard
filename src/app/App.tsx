@@ -21,7 +21,7 @@ export function App() {
         isDark={isDark}
         onToggleTheme={() => setIsDark((prev) => !prev)}
         headerActions={
-          <div className="inline-flex rounded-[var(--radius-control)] bg-subtle p-1 border border-line-default">
+          <div className="inline-flex rounded-(--radius-control) bg-subtle p-1 border border-line-default">
             <Button
               size="sm"
               variant={activeView === 'design-system' ? 'primary' : 'ghost'}
