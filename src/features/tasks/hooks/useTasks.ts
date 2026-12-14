@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import type { Task, TaskFormValues, TaskStatus } from '../types/task.types'
+import { useState } from "react";
+import type { Task, TaskFormValues, TaskStatus } from "../types/task.types";
 
 /**
  * Primary state hook scaffold for the tasks feature.
@@ -10,27 +10,51 @@ import type { Task, TaskFormValues, TaskStatus } from '../types/task.types'
  * - Persist task updates via `taskStorage` or `useLocalStorage`.
  */
 export function useTasks() {
-  const [tasks] = useState<Task[]>([])
-  const [isLoading] = useState(false)
-  const [error] = useState<string | null>(null)
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [isLoading] = useState(false);
+  const [error] = useState<string | null>(null);
 
   const createTask = (values: TaskFormValues) => {
-    void values
-  }
+    const newTask: Task = {
+      id: crypto.randomUUID(),
+      ...values,
+      createdAt: new Date().toISOString(),
+    };
+
+    setTasks((prevTasks) => [...prevTasks, newTask]);
+  };
 
   const updateTask = (taskId: string, values: Partial<TaskFormValues>) => {
-    void taskId
-    void values
-  }
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === taskId
+          ? {
+              ...task,
+              ...values,
+              updatedAt: new Date().toISOString(),
+            }
+          : task,
+      ),
+    );
+  };
 
   const deleteTask = (taskId: string) => {
-    void taskId
-  }
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+  };
 
   const moveTask = (taskId: string, nextStatus: TaskStatus) => {
-    void taskId
-    void nextStatus
-  }
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === taskId
+          ? {
+              ...task,
+              status: nextStatus,
+              updatedAt: new Date().toISOString(),
+            }
+          : task,
+      ),
+    );
+  };
 
   return {
     tasks,
@@ -40,5 +64,5 @@ export function useTasks() {
     updateTask,
     deleteTask,
     moveTask,
-  }
+  };
 }

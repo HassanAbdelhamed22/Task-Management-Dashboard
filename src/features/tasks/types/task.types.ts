@@ -12,7 +12,7 @@ export interface Task {
   priority: TaskPriority
   dueDate?: string
   createdAt: string
-  updatedAt: string
+  updatedAt?: string
 }
 
 export interface TaskFormValues {
